@@ -1,0 +1,8 @@
+{
+  "idempotency_key": "k2",
+  "client_id": "B",
+  "instrument": "BTC-USD",
+  "side": "buy",
+  "type": "market",
+  "quantity": 0.25
+}

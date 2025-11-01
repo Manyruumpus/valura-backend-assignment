@@ -1,0 +1,15 @@
+{
+  "timestamp": "2025-11-01T16:38:51.264Z",
+  "duration_sec": 63,
+  "orders_submitted": 2200,
+  "orders_succeeded": 2200,
+  "orders_failed": 0,
+  "throughput_rps": 34.92063492063492,
+  "latency": {
+    "mean": 1481.085,
+    "median": 924,
+    "p50": 924,
+    "p90": 2612,
+    "p99": 9894
+  }
+}

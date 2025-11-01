@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "Valura Backend Assignment",
+    "_postman_id": "a1111111-b222-4333-c444-555555555555",
+    "description": "Order matching, trades, snapshots, metrics and SSE.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "http://localhost:3000/healthz" }
+    },
+    {
+      "name": "Ready",
+      "request": { "method": "GET", "url": "http://localhost:3000/ready" }
+    },
+    {
+      "name": "Submit Limit Order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:3000/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idempotency_key\": \"pm-k1\",\n  \"client_id\": \"client-A\",\n  \"instrument\": \"BTC-USD\",\n  \"side\": \"sell\",\n  \"type\": \"limit\",\n  \"price\": 70150.0,\n  \"quantity\": 0.5\n}"
+        }
+      }
+    },
+    {
+      "name": "Submit Market Order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:3000/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idempotency_key\": \"pm-k2\",\n  \"client_id\": \"client-B\",\n  \"instrument\": \"BTC-USD\",\n  \"side\": \"buy\",\n  \"type\": \"market\",\n  \"quantity\": 0.25\n}"
+        }
+      }
+    },
+    {
+      "name": "Orderbook",
+      "request": { "method": "GET", "url": "http://localhost:3000/orderbook?instrument=BTC-USD&levels=20" }
+    },
+    {
+      "name": "Trades",
+      "request": { "method": "GET", "url": "http://localhost:3000/trades?limit=50" }
+    },
+    {
+      "name": "Get Order By ID",
+      "request": { "method": "GET", "url": "http://localhost:3000/orders/{{order_id}}" }
+    },
+    {
+      "name": "Cancel Order",
+      "request": { "method": "POST", "url": "http://localhost:3000/orders/{{order_id}}/cancel" }
+    },
+    {
+      "name": "Snapshot Create",
+      "request": { "method": "POST", "url": "http://localhost:3000/snapshot" }
+    },
+    {
+      "name": "Snapshot Get",
+      "request": { "method": "GET", "url": "http://localhost:3000/snapshot" }
+    },
+    {
+      "name": "Metrics",
+      "request": { "method": "GET", "url": "http://localhost:3000/metrics" }
+    },
+    {
+      "name": "SSE Stream",
+      "request": { "method": "GET", "url": "http://localhost:3000/stream" }
+    }
+  ],
+  "variable": [
+    { "key": "order_id", "value": "replace-with-uuid" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "valura-backend-assignment",
+  "version": "1.0.0",
+  "description": "Real-time trade clearing and analytics engine with order matching, persistence, and streaming",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest --forceExit",
+    "test:watch": "jest --watch",
+    "load-test": "node load-test/run-load-test.js"
+  },
+  "keywords": ["trading", "order-matching", "exchange", "clearing", "real-time", "websocket"],
+  "author": "Mohit Parihar mohitp23@iitk.ac.in",
+  "license": "MIT"
+}
